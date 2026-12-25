@@ -47,7 +47,7 @@ export function ProjectDetail() {
   }
 
   return (
-    <>
+    <div className="case-page">
       <PageBanner
         index={`03 / ${project.index}`}
         label="Selected Work"
@@ -79,51 +79,88 @@ export function ProjectDetail() {
             </div>
           </div>
 
-          <div className="project-detail__body">
-            <div className="reveal">
-              <div style={{ marginBottom: 28 }}>
-                <Link className="text-link" to="/#selected-work">
-                  <ArrowLeft />
-                  Back to Selected Work
-                </Link>
+          <figure className="case-cover reveal">
+            <img
+              src={project.image}
+              alt={`${project.name} — ${project.category}`}
+              loading="eager"
+            />
+          </figure>
+
+          <div className="case-layout">
+            <div className="case-narrative reveal">
+              <div className="case-block">
+                <p className="eyebrow">
+                  <span className="eyebrow__dot" aria-hidden="true" />
+                  Overview
+                </p>
+                <p className="case-lead">{project.overview}</p>
               </div>
-              <p className="eyebrow">
-                <span className="eyebrow__dot" aria-hidden="true" />
-                Overview
-              </p>
-              <p className="project-detail__summary" style={{ marginTop: 26 }}>
-                {project.summary}
-              </p>
-              <div className="project-detail__tags">
-                {project.focus.map((tag) => (
-                  <span className="tag" key={tag}>
-                    {tag}
-                  </span>
-                ))}
+
+              <div className="case-block">
+                <p className="mono case-label">01 / Challenge</p>
+                <p className="case-copy">{project.problem}</p>
               </div>
-              <div style={{ marginTop: 44 }}>
-                <Link className="text-link" to={routes.contact}>
-                  Enquire about a similar project
-                  <ArrowUpRight />
-                </Link>
+
+              <div className="case-block">
+                <p className="mono case-label">02 / Engineering Approach</p>
+                <p className="case-copy">{project.approach}</p>
               </div>
             </div>
+
+            <aside className="case-sidebar reveal" aria-label="Project specifications">
+              <div className="case-sidebar__card">
+                <p className="mono case-label">03 / Key Deliverables</p>
+                <ul className="case-deliverables">
+                  {project.deliverables.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
+
+                <div className="case-sidebar__divider" aria-hidden="true" />
+
+                <p className="mono case-label">Technology Stack</p>
+                <div className="project-detail__tags" aria-label="Technology stack">
+                  {project.stack.map((tech) => (
+                    <span className="tag" key={tech}>
+                      {tech}
+                    </span>
+                  ))}
+                </div>
+
+                <div className="case-sidebar__divider" aria-hidden="true" />
+
+                <p className="mono case-label">Focus Areas</p>
+                <div className="project-detail__tags" aria-label="Focus areas">
+                  {project.focus.map((tag) => (
+                    <span className="tag" key={tag}>
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+
+                <div className="case-sidebar__cta">
+                  <Link className="btn" to={routes.contact}>
+                    Enquire about a similar project
+                    <ArrowUpRight />
+                  </Link>
+                </div>
+              </div>
+            </aside>
           </div>
 
-          <div className="editorial-block reveal" style={{ paddingBottom: 0, borderBottom: 0 }}>
-            <p className="eyebrow">
-              <span className="eyebrow__dot" aria-hidden="true" />
-              Next entry
-            </p>
-            <div>
-              <Link className="text-link" to={routes.work(next.slug)}>
-                {next.name}
-                <ArrowUpRight />
-              </Link>
+          <Link className="case-next reveal" to={routes.work(next.slug)}>
+            <div className="case-next__meta">
+              <span className="mono">Next Case Study · {next.index}</span>
+              <span className="mono">{next.category}</span>
             </div>
-          </div>
+            <div className="case-next__row">
+              <span className="case-next__title">{next.name}</span>
+              <ArrowUpRight size={22} className="case-next__arrow" />
+            </div>
+          </Link>
         </div>
       </section>
-    </>
+    </div>
   );
 }

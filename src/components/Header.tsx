@@ -4,7 +4,15 @@ import { navigation, site } from '../config/site';
 
 export function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const location = useLocation();
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 20);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
   useEffect(() => {
     setMenuOpen(false);
@@ -25,7 +33,7 @@ export function Header() {
 
   return (
     <>
-      <header className="site-header">
+      <header className={`site-header${scrolled ? ' site-header--scrolled' : ''}`}>
         <div className="container site-header__inner">
           <Link to="/" className="brand" aria-label={`${site.brand} — Home`}>
             <img

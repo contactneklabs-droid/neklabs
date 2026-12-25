@@ -1,7 +1,8 @@
 import { useMemo, useState } from 'react';
 import type { FormEvent } from 'react';
-import { ArrowUpRight } from '../components/Icons';
+import { ArrowUpRight, EmailIcon, WhatsAppIcon } from '../components/Icons';
 import { PageBanner } from '../components/PageBanner';
+import { routes } from '../config/routes';
 import { getEmailUrl, getWhatsAppUrl, site } from '../config/site';
 import { usePageMeta } from '../hooks/usePageMeta';
 import { useReveal } from '../hooks/useReveal';
@@ -17,10 +18,10 @@ import type { EnquiryErrors, EnquiryField, EnquiryFormValues } from '../lib/enqu
 
 export function Contact() {
   usePageMeta({
-    title: 'Contact — NEk LABS',
+    title: 'Contact — NEk.LABS',
     description:
-      "Let's build something meaningful. Start a project enquiry with NEk LABS via a prefilled WhatsApp brief or email.",
-    path: '/contact',
+      "Let's build something meaningful. Start a project enquiry with NEk.LABS via a prefilled WhatsApp brief or email.",
+    path: routes.contact,
   });
   useReveal();
 
@@ -31,7 +32,7 @@ export function Contact() {
   const [copied, setCopied] = useState(false);
 
   const brief = useMemo(() => buildProjectBrief(values), [values]);
-  const whatsappConfigured = Boolean(site.whatsappNumber);
+  const whatsappDirectUrl = getWhatsAppUrl();
 
   function update(field: EnquiryField, value: string) {
     setValues((current) => ({ ...current, [field]: value }));
@@ -64,19 +65,19 @@ export function Contact() {
       if (!opened) window.location.assign(url);
       setStatus({
         title: 'Your enquiry is ready in WhatsApp.',
-        text: 'Review the prefilled message and press Send in WhatsApp to submit it. Nothing is sent automatically.',
+        text: 'Review the prefilled message and press Send in WhatsApp to submit it.',
       });
     } else {
       setStatus({
-        title: 'WhatsApp recipient is not configured yet.',
-        text: 'Use the email alternative below to send your enquiry brief. No placeholder number has been used.',
+        title: 'WhatsApp recipient is not configured.',
+        text: 'Use the email or copy-brief options below to send your enquiry.',
       });
     }
   }
 
   function handleEmailAlternative() {
     setPreviewOpen(true);
-    window.location.href = getEmailUrl('New Project Enquiry — NEk LABS', brief);
+    window.location.href = getEmailUrl('New Project Enquiry — NEk.LABS', brief);
   }
 
   async function handleCopy() {
@@ -122,7 +123,7 @@ export function Contact() {
             onChange={(e) => update(field, e.target.value)}
             aria-invalid={Boolean(errors[field])}
             aria-describedby={describedBy}
-            required
+            rows={4}
           />
         ) : (
           <input
@@ -136,22 +137,22 @@ export function Contact() {
             onChange={(e) => update(field, e.target.value)}
             aria-invalid={Boolean(errors[field])}
             aria-describedby={describedBy}
-            required
           />
         )}
+
         {errors[field] && (
-          <p className="field__error" id={errorId} role="alert">
+          <span className="field__error" id={errorId} role="alert">
             {errors[field]}
-          </p>
+          </span>
         )}
       </div>
     );
   }
 
-  function renderSelect(field: EnquiryField, label: string, options: string[]) {
+  function renderSelect(field: EnquiryField, label: string, items: string[]) {
     const errorId = `error-${field}`;
     return (
-      <div className="field" key={field}>
+      <div className={`field ${field === 'category' ? 'field--full' : ''}`} key={field}>
         <label className="field__label" htmlFor={`field-${field}`}>
           {label} <span aria-hidden="true">*</span>
         </label>
@@ -163,143 +164,134 @@ export function Contact() {
           onChange={(e) => update(field, e.target.value)}
           aria-invalid={Boolean(errors[field])}
           aria-describedby={errors[field] ? errorId : undefined}
-          required
         >
           <option value="">Select an option</option>
-          {options.map((option) => (
-            <option key={option} value={option}>
-              {option}
+          {items.map((item) => (
+            <option key={item} value={item}>
+              {item}
             </option>
           ))}
         </select>
         {errors[field] && (
-          <p className="field__error" id={errorId} role="alert">
+          <span className="field__error" id={errorId} role="alert">
             {errors[field]}
-          </p>
+          </span>
         )}
       </div>
     );
   }
 
   return (
-    <>
+    <div className="contact-page">
       <PageBanner
         index="05"
         label="Contact"
-        title="LET'S BUILD SOMETHING MEANINGFUL."
-        lead="Tell us what you are working on. Your details are assembled into a concise project brief, ready to send directly through WhatsApp or email."
+        title="BUILD WHAT'S NEXT."
+        lead="Tell us what you're aiming for. We'll turn your idea into a clear, actionable project brief."
       />
 
-      <section className="section" aria-label="Project enquiry">
+      <section className="section">
         <div className="container">
           <div className="contact-grid">
-            <div className="reveal">
-              <p className="eyebrow">
-                <span className="eyebrow__dot" aria-hidden="true" />
-                Project Enquiry
-              </p>
+            <aside className="contact-aside reveal" aria-label="Direct contact channels">
+              <div className="contact-panel">
+                <p className="eyebrow">
+                  <span className="eyebrow__dot" aria-hidden="true" />
+                  Direct Channels
+                </p>
+                <div className="contact-channels">
+                  <a
+                    className="contact-channel"
+                    href={whatsappDirectUrl ?? 'tel:+917411671684'}
+                    target={whatsappDirectUrl ? '_blank' : undefined}
+                    rel={whatsappDirectUrl ? 'noopener noreferrer' : undefined}
+                  >
+                    <WhatsAppIcon size={18} />
+                    <div>
+                      <span className="mono contact-channel__label">WhatsApp / Phone</span>
+                      <span className="contact-channel__value">7411671684</span>
+                    </div>
+                    <ArrowUpRight size={16} />
+                  </a>
 
-              <form onSubmit={handleSubmit} noValidate style={{ marginTop: 32 }}>
+                  <a className="contact-channel" href={`mailto:${site.email}`}>
+                    <EmailIcon size={18} />
+                    <div>
+                      <span className="mono contact-channel__label">Email</span>
+                      <span className="contact-channel__value">{site.email}</span>
+                    </div>
+                    <ArrowUpRight size={16} />
+                  </a>
+                </div>
+
+                <div className="contact-hours">
+                  <span className="mono">Studio Hours</span>
+                  <p>Mon – Sat · 10:00 – 19:00 IST</p>
+                </div>
+              </div>
+            </aside>
+
+            <div className="contact-form-wrap reveal">
+              <form className="enquiry-form" onSubmit={handleSubmit} noValidate>
                 <div className="form-grid">
-                  {renderField('fullName', 'Full Name', 'Your full name', {
+                  {renderField('fullName', 'Full name', 'Your name', {
                     type: 'text',
                     autoComplete: 'name',
                   })}
-                  {renderField('email', 'Email Address', 'you@example.com', {
+                  {renderField('email', 'Email address', 'you@company.com', {
                     type: 'email',
                     autoComplete: 'email',
                   })}
-                  {renderField('whatsapp', 'WhatsApp Number', 'Include country code', {
+                  {renderField('whatsapp', 'WhatsApp number', '+91 7411671684', {
                     type: 'tel',
                     autoComplete: 'tel',
                   })}
-                  {renderSelect('category', 'Project Category', projectCategories)}
-                  {renderSelect('budget', 'Estimated Budget', budgetOptions)}
-                  {renderSelect('timeline', 'Expected Timeline', timelineOptions)}
+                  {renderSelect('category', 'Project category', projectCategories)}
+                  {renderSelect('budget', 'Estimated budget', budgetOptions)}
+                  {renderSelect('timeline', 'Expected timeline', timelineOptions)}
                   {renderField(
                     'description',
-                    'Project Description',
-                    'What are you building, what problem does it solve, and what would a good outcome look like?'
+                    'Project overview',
+                    'Briefly describe your goals, scope, and what you want to build.'
                   )}
                 </div>
 
-                <div className="form-actions" style={{ marginTop: 30 }}>
-                  <button className="btn" type="submit">
-                    Prepare WhatsApp enquiry
+                <div className="form-actions">
+                  <button type="submit" className="btn">
+                    Send via WhatsApp
                     <ArrowUpRight />
                   </button>
                   <button
-                    className="btn btn--ghost"
                     type="button"
+                    className="btn btn--ghost"
                     onClick={handleEmailAlternative}
                   >
-                    Send by email
+                    Send via Email
                     <ArrowUpRight />
+                  </button>
+                  <button type="button" className="btn btn--ghost" onClick={handleCopy}>
+                    {copied ? 'Copied brief' : 'Copy brief'}
                   </button>
                 </div>
 
-                <p className="form-note">
-                  <strong>Your message stays in your hands.</strong> After validation,
-                  the brief opens prefilled in WhatsApp for you to review and send
-                  manually. Prefer email? Use the alternative above.
-                </p>
-
                 {status && (
                   <div className="form-status" role="status" aria-live="polite">
-                    <p className="form-status__title">{status.title}</p>
-                    <p className="form-status__text">{status.text}</p>
+                    <strong>{status.title}</strong>
+                    <p>{status.text}</p>
+                  </div>
+                )}
+
+                {previewOpen && (
+                  <div className="brief-preview">
+                    <p className="mono">Formatted Brief Preview</p>
+                    <pre>{brief}</pre>
                   </div>
                 )}
               </form>
             </div>
-
-            <aside className="contact-aside reveal" aria-label="Direct contact and brief">
-              <div className="contact-aside__block">
-                <span className="mono">01 / Direct inquiry</span>
-                <a className="contact-aside__value" href={`mailto:${site.email}`}>
-                  {site.email}
-                </a>
-              </div>
-              <div className="contact-aside__block">
-                <span className="mono">02 / WhatsApp</span>
-                <span className="contact-aside__value" style={{ color: 'var(--grey)' }}>
-                  {whatsappConfigured
-                    ? 'Available via the enquiry form'
-                    : 'Configured at deployment'}
-                </span>
-              </div>
-              <div className="contact-aside__block">
-                <span className="mono">03 / Response</span>
-                <span className="contact-aside__value" style={{ color: 'var(--grey)' }}>
-                  Every enquiry is read directly by the studio.
-                </span>
-              </div>
-
-              <div className="brief-preview">
-                <button
-                  type="button"
-                  className="brief-preview__head"
-                  aria-expanded={previewOpen}
-                  onClick={() => setPreviewOpen((open) => !open)}
-                >
-                  <span>Automatic project brief</span>
-                  <span>{previewOpen ? 'Hide' : 'Preview'}</span>
-                </button>
-                {previewOpen && (
-                  <pre className="brief-preview__pre">{brief}</pre>
-                )}
-              </div>
-
-              <div className="form-actions" style={{ marginTop: 18 }}>
-                <button className="text-link" type="button" onClick={handleCopy}>
-                  {copied ? 'Brief copied' : 'Copy brief'}
-                </button>
-              </div>
-
-            </aside>
           </div>
         </div>
       </section>
-    </>
+    </div>
   );
 }

@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import AccordionGallery from '../components/AccordionGallery';
-import { CursorGrid } from '../components/CursorGrid';
+import { DotMatrixHero } from '../components/DotMatrixHero';
 import { routes } from '../config/routes';
 import { ArrowRight, ArrowUpRight } from '../components/Icons';
 import { site } from '../config/site';
@@ -56,25 +56,7 @@ export function Home() {
   return (
     <>
       <section className="hero" aria-labelledby="hero-heading">
-        <CursorGrid
-          cellSize={60}
-          color="#FFFFFF"
-          gridColor="#FFFFFF"
-          highlight="area"
-          gridStyle="lines"
-          radius={140}
-          holdTime={400}
-          fadeDuration={800}
-          fillOpacity={0.04}
-          gridOpacity={0.045}
-          spotlight={0.45}
-          lineWidth={1}
-          clickPulse={true}
-          pulseSpeed={600}
-          ambient={0}
-          edgeFade={0.25}
-          intro={true}
-        />
+        <DotMatrixHero />
         <div className="hero__main">
           <div className="hero__copy">
             <p className="eyebrow">
