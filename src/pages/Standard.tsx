@@ -1,15 +1,11 @@
 import { PageBanner } from '../components/PageBanner';
 import { principles } from '../data/principles';
+import { pageSeo } from '../data/seo';
 import { usePageMeta } from '../hooks/usePageMeta';
 import { useReveal } from '../hooks/useReveal';
 
 export function Standard() {
-  usePageMeta({
-    title: 'The NEK Standard — NEk LABS',
-    description:
-      'Our work. Our standard. Six principles that guide NEk LABS: purpose before technology, intention, simplicity, less friction, longevity and continuous evolution.',
-    path: '/standard',
-  });
+  usePageMeta(pageSeo['/standard']);
   useReveal();
 
   return (

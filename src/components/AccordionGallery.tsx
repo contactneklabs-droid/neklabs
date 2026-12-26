@@ -236,6 +236,9 @@ const AccordionGallery = ({
     >
       {items.map((item, i) => {
         const isActive = i === active;
+        const srcSet = item.image.includes('w=')
+          ? `${item.image.replace(/w=\d+/, 'w=600')} 600w, ${item.image} 900w`
+          : undefined;
         if (item.link) {
           return (
             <a
@@ -262,7 +265,17 @@ const AccordionGallery = ({
                     mediaRefs.current[i] = el;
                   }}
                 >
-                  <img src={item.image} alt={item.alt || item.label || ''} draggable="false" />
+                  <img
+                    src={item.image}
+                    srcSet={srcSet}
+                    sizes="(max-width: 600px) 92vw, 46vw"
+                    alt={item.alt || item.label || ''}
+                    draggable="false"
+                    loading="lazy"
+                    decoding="async"
+                    width={900}
+                    height={600}
+                  />
                 </span>
                 <span className="ag-panel__overlay" aria-hidden="true" />
               </span>
@@ -312,7 +325,15 @@ const AccordionGallery = ({
                   mediaRefs.current[i] = el;
                 }}
               >
-                <img src={item.image} alt={item.alt || item.label || ''} draggable="false" />
+                <img
+                    src={item.image}
+                    alt={item.alt || item.label || ''}
+                    draggable="false"
+                    loading="lazy"
+                    decoding="async"
+                    width={900}
+                    height={600}
+                  />
               </span>
               <span className="ag-panel__overlay" aria-hidden="true" />
             </span>

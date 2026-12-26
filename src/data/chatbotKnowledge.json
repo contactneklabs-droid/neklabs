@@ -1,0 +1,255 @@
+{
+  "welcome": "Hello! Welcome to NEk LABS. I'm here to help you explore our services, products and approach. What would you like to know?",
+  "fallback": "I don't have verified information about that yet. You can explore our services below, or start a conversation with the studio directly.",
+  "suggestions": [
+    "What is NEk LABS?",
+    "What makes NEk LABS different?",
+    "What services do you provide?",
+    "Tell me about NEk Forge",
+    "What is NEK LEADS?",
+    "How can I start a project?",
+    "What is The NEK Standard?"
+  ],
+  "entries": [
+    {
+      "id": "brand-identity",
+      "category": "Brand",
+      "title": "What is NEk LABS?",
+      "keywords": ["nek", "labs", "studio", "who", "about", "identity", "independent", "what is", "company"],
+      "aliases": ["what does nek labs do", "tell me about nek labs", "who are you", "who is nek labs", "what are you", "introduce yourself", "about nek labs"],
+      "answer": "NEk LABS is an independent digital technology studio driven by curiosity, engineering and the pursuit of meaningful innovation. We engineer digital experiences, intelligent systems and meaningful solutions designed around real-world needs. Our tagline is IDEAS INTO INTELLIGENCE.",
+      "links": [
+        { "label": "About the studio", "route": "about" },
+        { "label": "Explore services", "route": "services" }
+      ]
+    },
+    {
+      "id": "tagline",
+      "category": "Brand",
+      "title": "IDEAS INTO INTELLIGENCE",
+      "keywords": ["tagline", "slogan", "ideas", "intelligence", "motto", "meaning"],
+      "aliases": ["what is your tagline", "what does ideas into intelligence mean"],
+      "answer": "Our tagline is IDEAS INTO INTELLIGENCE. It reflects how we turn ideas into considered digital experiences, systems and products that solve real problems.",
+      "links": [{ "label": "Home", "route": "home" }]
+    },
+    {
+      "id": "difference",
+      "category": "Brand",
+      "title": "What makes NEk LABS different?",
+      "keywords": ["different", "difference", "why", "unique", "freelancer", "agency", "mindset", "product thinking", "better"],
+      "aliases": ["why nek labs", "why choose nek labs", "how are you different from agencies", "why not a freelancer"],
+      "answer": "We are not simply a freelancer offering development services or a conventional agency delivering templates. We work problem first, think beyond individual deliverables, engineer with purpose, combine design with function, and build to evolve. We also explore and develop independent products alongside client work.",
+      "links": [
+        { "label": "Our approach", "route": "home" },
+        { "label": "About the studio", "route": "about" }
+      ]
+    },
+    {
+      "id": "philosophy",
+      "category": "Brand",
+      "title": "Brand philosophy & The NEK Standard",
+      "keywords": ["philosophy", "standard", "principles", "values", "approach", "thinking", "purpose"],
+      "aliases": ["what is the nek standard", "what are your principles", "what do you believe in"],
+      "answer": "The NEK Standard is six principles: 01 Purpose before technology — every solution begins with understanding the problem. 02 Built with intention — thoughtful engineering around real-world needs. 03 Simplicity is a standard — clear, intuitive experiences. 04 Less friction. More possibility — turning repetitive processes into smarter experiences. 05 Made to work. Built to last — reliability, performance and security are never afterthoughts. 06 Always moving forward — solutions designed to adapt and evolve.",
+      "links": [{ "label": "The NEK Standard", "route": "standard" }]
+    },
+    {
+      "id": "services-overview",
+      "category": "Website",
+      "title": "Services we provide",
+      "keywords": ["services", "offer", "capabilities", "provide", "what do you do", "work", "categories"],
+      "aliases": ["what services do you provide", "what do you offer", "list your services", "what can you build"],
+      "answer": "We focus on seven service areas: Digital Presence, Custom Systems, Intelligent Automation, Creative Technology, Software Engineering, Digital Product Development, and Maintenance & Support.",
+      "links": [
+        { "label": "View all services", "route": "services" },
+        { "label": "Start a project", "route": "contact" }
+      ],
+      "showContactCta": true
+    },
+    {
+      "id": "service-digital-presence",
+      "category": "Services",
+      "title": "01 — Digital Presence",
+      "keywords": ["website", "web", "portfolio", "landing", "presence", "brand website", "responsive"],
+      "aliases": ["do you build websites", "website development", "can you make a portfolio"],
+      "answer": "Digital Presence covers websites and digital identities shaped with precision, clarity and a distinct point of view — including business websites, professional portfolios, brand-focused digital experiences, landing pages and responsive website experiences.",
+      "links": [{ "label": "Digital Presence", "route": "services" }]
+    },
+    {
+      "id": "service-custom-systems",
+      "category": "Services",
+      "title": "02 — Custom Systems",
+      "keywords": ["custom", "systems", "application", "app", "management", "internal", "platform", "workflow", "dashboard"],
+      "aliases": ["do you build internal tools", "custom business apps", "management systems"],
+      "answer": "Custom Systems are purpose-built applications and software designed around the way people actually work — including custom business applications, management systems, internal operational platforms, data-driven applications and custom digital workflows.",
+      "links": [{ "label": "Custom Systems", "route": "services" }]
+    },
+    {
+      "id": "service-intelligent-automation",
+      "category": "Services",
+      "title": "03 — Intelligent Automation",
+      "keywords": ["automation", "automate", "workflow", "process", "reporting", "repetition", "optimisation"],
+      "aliases": ["can you automate my workflow", "business process automation", "automated reporting"],
+      "answer": "Intelligent Automation removes repetition and turns daily friction into possibility — including business process automation, workflow optimisation, data processing automation, automated reporting and connected digital workflows.",
+      "links": [{ "label": "Intelligent Automation", "route": "services" }]
+    },
+    {
+      "id": "service-creative-technology",
+      "category": "Services",
+      "title": "04 — Creative Technology",
+      "keywords": ["creative", "interactive", "experience", "multimedia", "experimental", "design", "interface"],
+      "aliases": ["creative web", "interactive experiences", "experimental concepts"],
+      "answer": "Creative Technology covers expressive digital experiences where engineering discipline meets considered craft — including interactive digital experiences, creative web experiences, digital interfaces, multimedia-oriented solutions and experimental digital concepts.",
+      "links": [{ "label": "Creative Technology", "route": "services" }]
+    },
+    {
+      "id": "service-software-engineering",
+      "category": "Services",
+      "title": "05 — Software Engineering",
+      "keywords": ["software", "engineering", "development", "integration", "improvements", "functionality"],
+      "aliases": ["custom software development", "application engineering", "software solutions"],
+      "answer": "Software Engineering delivers purposeful software solutions developed around specific requirements and practical challenges — including custom software development, application engineering, system functionality, integration solutions and technical improvements.",
+      "links": [{ "label": "Software Engineering", "route": "services" }]
+    },
+    {
+      "id": "service-product-development",
+      "category": "Services",
+      "title": "06 — Digital Product Development",
+      "keywords": ["product", "mvp", "concept", "iterative", "prototype", "idea", "development"],
+      "aliases": ["do you develop products", "mvp development", "product engineering"],
+      "answer": "Digital Product Development takes ideas from early concepts to functional digital products — including product concept development, digital product engineering, MVP development, product functionality and iterative improvements.",
+      "links": [{ "label": "Digital Product Development", "route": "services" }]
+    },
+    {
+      "id": "service-maintenance",
+      "category": "Services",
+      "title": "07 — Maintenance & Support",
+      "keywords": ["maintenance", "support", "ongoing", "fix", "performance", "updates", "issues", "care"],
+      "aliases": ["do you offer support", "website maintenance", "ongoing help"],
+      "answer": "Maintenance & Support keeps digital solutions functional, secure and evolving — including website maintenance, technical support, performance improvements, issue resolution and ongoing enhancements.",
+      "links": [{ "label": "Maintenance & Support", "route": "services" }]
+    },
+    {
+      "id": "products-overview",
+      "category": "Independent Products",
+      "title": "Independent products & initiatives",
+      "keywords": ["products", "independent", "initiatives", "projects", "portfolio", "forge", "leads", "studiodek", "controldeck", "stream", "realclutch", "essentials"],
+      "aliases": ["what products have you built", "your own products", "selected work", "what are your projects"],
+      "answer": "Alongside client work, NEk LABS explores and develops independent products and internal initiatives, including NEk Forge, NEK LEADS, NEk StudioDek, NEk ControlDeck, NEk Stream, NEk RealClutch and NEk Essentials. Verified details are available for the entries below.",
+      "links": [{ "label": "Selected work", "route": "home" }]
+    },
+    {
+      "id": "product-forge",
+      "category": "Independent Products",
+      "title": "NEk Forge",
+      "keywords": ["forge", "design system", "ui library", "interface", "components"],
+      "aliases": ["tell me about nek forge", "what is forge"],
+      "answer": "NEk | Forge is a studio design system and interface library — an ongoing initiative focused on consistent, reusable digital building blocks. Category: Design System / UI Library. Year: 2026. Status: Active.",
+      "links": [{ "label": "NEk | Forge", "route": "work:nek-forge" }]
+    },
+    {
+      "id": "product-leads",
+      "category": "Independent Products",
+      "title": "NEK LEADS",
+      "keywords": ["leads", "nek leads", "event", "staffing", "lead", "operations"],
+      "aliases": ["what is nek leads", "tell me about nek leads", "what does nek leads do"],
+      "answer": "NEK LEADS is an event staffing and lead operations product developed by NEk LABS. It is an active internal tool; detailed public feature descriptions and release status are not published on this website.",
+      "links": [{ "label": "Selected work", "route": "home" }]
+    },
+    {
+      "id": "product-studiodek",
+      "category": "Independent Products",
+      "title": "NEk StudioDek",
+      "keywords": ["studiodek", "studio dek", "desktop", "pc control", "workstation"],
+      "aliases": ["tell me about studiodek", "what is studiodek"],
+      "answer": "NEk | StudioDek is a desktop control system exploring a more direct, considered relationship between a person and their workstation. Category: Desktop System / PC Control. Year: 2026. Status: Advanced Prototype.",
+      "links": [{ "label": "NEk | StudioDek", "route": "work:nek-studiodeck" }]
+    },
+    {
+      "id": "product-controldeck",
+      "category": "Independent Products",
+      "title": "NEk ControlDeck",
+      "keywords": ["controldeck", "control deck", "mobile control", "networking", "devices"],
+      "aliases": ["tell me about controldeck", "what is controldeck"],
+      "answer": "NEk | ControlDeck is a mobile control experience centred on networking and coordinated device interaction. Category: Mobile Control / Networking. Year: 2026. Status: Under Development.",
+      "links": [{ "label": "NEk | ControlDeck", "route": "work:nek-controldeck" }]
+    },
+    {
+      "id": "product-stream",
+      "category": "Independent Products",
+      "title": "NEk Stream",
+      "keywords": ["stream", "nek stream", "product"],
+      "aliases": ["tell me about nek stream", "what is nek stream"],
+      "answer": "NEk Stream is listed among NEk LABS' independent products. No verified public description or development status is available on this website yet, so I can't share further details without guessing.",
+      "links": [{ "label": "Contact the studio", "route": "contact" }]
+    },
+    {
+      "id": "product-realclutch",
+      "category": "Independent Products",
+      "title": "NEk RealClutch",
+      "keywords": ["realclutch", "real clutch", "product"],
+      "aliases": ["tell me about nek realclutch", "what is realclutch"],
+      "answer": "NEk RealClutch is listed among NEk LABS' independent products. No verified public description or development status is available on this website yet, so I can't share further details without guessing.",
+      "links": [{ "label": "Contact the studio", "route": "contact" }]
+    },
+    {
+      "id": "product-essentials",
+      "category": "Independent Products",
+      "title": "NEk Essentials",
+      "keywords": ["essentials", "video", "processing", "vertical", "creative tech", "social"],
+      "aliases": ["tell me about nek essentials", "what is nek essentials"],
+      "answer": "NEk Essentials is a creative-technology project focused on simplifying the preparation of video content for vertical social media formats. Category: Creative Tech / Video Processing. Year: 2026. Status: Concept / Development.",
+      "links": [{ "label": "Selected work", "route": "home" }]
+    },
+    {
+      "id": "contact-start-project",
+      "category": "Contact",
+      "title": "How to start a project",
+      "keywords": ["start", "project", "enquiry", "inquiry", "brief", "hire", "work with", "quote", "collaborate"],
+      "aliases": ["how can i start a project", "how do i hire you", "how do i get a quote", "can we work together"],
+      "answer": "Open the Contact page and complete the project enquiry with your details, category, budget, timeline and description. A concise project brief is generated in your browser and handed off to WhatsApp ready for you to review and press Send — or you can send the same brief by email.",
+      "links": [{ "label": "Start a project", "route": "contact" }],
+      "showContactCta": true
+    },
+    {
+      "id": "contact-details",
+      "category": "Contact",
+      "title": "Contact details",
+      "keywords": ["contact", "email", "whatsapp", "phone", "number", "instagram", "linkedin", "social", "reach"],
+      "aliases": ["how do i contact nek labs", "what is your email", "whatsapp number", "social media"],
+      "answer": "Email: contactneklabs@gmail.com · WhatsApp: +91 74116 71684 · Instagram: instagram.com/nek_labs · LinkedIn: linkedin.com/in/bharathchavan. You can also use the project enquiry form on the Contact page.",
+      "links": [{ "label": "Contact page", "route": "contact" }],
+      "showContactCta": true
+    },
+    {
+      "id": "website-navigation",
+      "category": "Website",
+      "title": "Website structure & navigation",
+      "keywords": ["navigation", "pages", "menu", "sections", "home", "about", "services", "standard", "contact"],
+      "aliases": ["what pages are on the site", "how is the website organised"],
+      "answer": "The site has five primary pages: Home, About, Services, The NEK Standard and Contact. Selected work entries also have dedicated detail pages linked from the homepage gallery.",
+      "links": [
+        { "label": "Home", "route": "home" },
+        { "label": "Services", "route": "services" }
+      ]
+    },
+    {
+      "id": "approach-stages",
+      "category": "Website",
+      "title": "How we approach every challenge",
+      "keywords": ["approach", "process", "understand", "define", "engineer", "evolve", "stages", "method"],
+      "aliases": ["what is your process", "how do you work", "how do you approach a project"],
+      "answer": "Four stages guide every challenge: 01 Understand — the objective, problem and requirements. 02 Define — the direction and right solution. 03 Engineer — develop with purpose and attention to detail. 04 Evolve — improve, maintain and adapt as requirements change.",
+      "links": [{ "label": "Services & approach", "route": "services" }]
+    },
+    {
+      "id": "legal-privacy",
+      "category": "Website",
+      "title": "Privacy & Terms",
+      "keywords": ["privacy", "terms", "data", "cookies", "policy", "legal"],
+      "aliases": ["privacy policy", "terms and conditions", "do you track data"],
+      "answer": "The website does not collect or store personal information on its own servers or set advertising cookies. Enquiry details are composed in your browser and sent via WhatsApp or email. Privacy Policy and Terms & Conditions are linked in the footer.",
+      "links": []
+    }
+  ]
+}

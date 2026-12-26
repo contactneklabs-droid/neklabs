@@ -4,6 +4,7 @@ import { ArrowUpRight, EmailIcon, WhatsAppIcon } from '../components/Icons';
 import { PageBanner } from '../components/PageBanner';
 import { routes } from '../config/routes';
 import { getEmailUrl, getWhatsAppUrl, site } from '../config/site';
+import { pageSeo } from '../data/seo';
 import { usePageMeta } from '../hooks/usePageMeta';
 import { useReveal } from '../hooks/useReveal';
 import {
@@ -17,12 +18,7 @@ import {
 import type { EnquiryErrors, EnquiryField, EnquiryFormValues } from '../lib/enquiry';
 
 export function Contact() {
-  usePageMeta({
-    title: 'Contact — NEk.LABS',
-    description:
-      "Let's build something meaningful. Start a project enquiry with NEk.LABS via a prefilled WhatsApp brief or email.",
-    path: routes.contact,
-  });
+  usePageMeta(pageSeo[routes.contact]);
   useReveal();
 
   const [values, setValues] = useState<EnquiryFormValues>(initialEnquiryValues);
@@ -53,7 +49,9 @@ export function Contact() {
 
     if (Object.keys(nextErrors).length > 0) {
       const firstInvalid = Object.keys(nextErrors)[0];
-      document.getElementById(`field-${firstInvalid}`)?.focus();
+      const field = document.getElementById(`field-${firstInvalid}`);
+      field?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      field?.focus({ preventScroll: true });
       return;
     }
 
@@ -61,8 +59,12 @@ export function Contact() {
     const url = getWhatsAppUrl(brief);
 
     if (url) {
-      const opened = window.open(url, '_blank', 'noopener,noreferrer');
-      if (!opened) window.location.assign(url);
+      if (window.matchMedia?.('(pointer: coarse)').matches) {
+        window.location.href = url;
+      } else {
+        const opened = window.open(url, '_blank', 'noopener,noreferrer');
+        if (!opened) window.location.assign(url);
+      }
       setStatus({
         title: 'Your enquiry is ready in WhatsApp.',
         text: 'Review the prefilled message and press Send in WhatsApp to submit it.',
@@ -98,7 +100,7 @@ export function Contact() {
     field: EnquiryField,
     label: string,
     placeholder: string,
-    options?: { type: string; autoComplete?: string }
+    options?: { type: string; autoComplete?: string; inputMode?: 'email' | 'tel' | 'text' }
   ) {
     const isTextarea = field === 'description';
     const errorId = `error-${field}`;
@@ -131,6 +133,7 @@ export function Contact() {
             name={field}
             type={options?.type ?? 'text'}
             autoComplete={options?.autoComplete}
+            inputMode={options?.inputMode}
             className="field__control"
             placeholder={placeholder}
             value={values[field]}
@@ -241,10 +244,12 @@ export function Contact() {
                   {renderField('email', 'Email address', 'you@company.com', {
                     type: 'email',
                     autoComplete: 'email',
+                    inputMode: 'email',
                   })}
                   {renderField('whatsapp', 'WhatsApp number', '+91 7411671684', {
                     type: 'tel',
                     autoComplete: 'tel',
+                    inputMode: 'tel',
                   })}
                   {renderSelect('category', 'Project category', projectCategories)}
                   {renderSelect('budget', 'Estimated budget', budgetOptions)}

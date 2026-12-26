@@ -4,8 +4,10 @@ import { DotMatrixHero } from '../components/DotMatrixHero';
 import { routes } from '../config/routes';
 import { ArrowRight, ArrowUpRight } from '../components/Icons';
 import { site } from '../config/site';
+import { differentiators } from '../data/differentiators';
 import { principles } from '../data/principles';
 import { projects } from '../data/projects';
+import { pageSeo } from '../data/seo';
 import { usePageMeta } from '../hooks/usePageMeta';
 import { useReveal } from '../hooks/useReveal';
 
@@ -46,11 +48,7 @@ const capabilities = [
 ];
 
 export function Home() {
-  usePageMeta({
-    title: 'NEk LABS — Ideas Into Intelligence',
-    description: site.description,
-    path: '/',
-  });
+  usePageMeta(pageSeo[routes.home]);
   useReveal();
 
   return (
@@ -234,6 +232,53 @@ export function Home() {
               gap={10}
               radius={12}
             />
+          </div>
+        </div>
+      </section>
+
+      <section className="section" aria-labelledby="why-heading">
+        <div className="container">
+          <div className="section-head">
+            <p className="eyebrow reveal">
+              <span className="eyebrow__dot" aria-hidden="true" />
+              06 / The Difference
+            </p>
+            <div>
+              <h2 id="why-heading" className="section-head__title reveal">
+                NOT JUST BUILT TO DELIVER. BUILT TO THINK DIFFERENTLY.
+              </h2>
+              <p className="section-head__note reveal">
+                NEK LABS approaches every challenge with independent thinking,
+                purposeful engineering and a mindset focused on creating meaningful
+                digital solutions.
+              </p>
+            </div>
+          </div>
+
+          <div className="why-grid">
+            {differentiators.map((item) => (
+              <article className="why-item reveal" key={item.index}>
+                <div className="why-item__top">
+                  <span className="why-item__index">{item.index}</span>
+                  <span className="why-item__rule" aria-hidden="true" />
+                </div>
+                <div>
+                  <h3 className="why-item__title">{item.title}</h3>
+                  <p className="why-item__statement">{item.statement}</p>
+                  <p className="why-item__desc">{item.description}</p>
+                </div>
+              </article>
+            ))}
+          </div>
+
+          <div className="why-statement reveal">
+            <p className="why-statement__text">
+              <span>WE DON&apos;T JUST TURN IDEAS INTO PROJECTS.</span>{' '}
+              <strong>WE TURN THEM INTO POSSIBILITIES.</strong>
+            </p>
+            <p className="why-statement__sub">
+              Independent by design. Engineered for what&apos;s next.
+            </p>
           </div>
         </div>
       </section>

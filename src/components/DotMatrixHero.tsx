@@ -35,6 +35,15 @@ export function DotMatrixHero({
     const isTouch =
       typeof window !== 'undefined' &&
       window.matchMedia?.('(hover: none), (pointer: coarse)').matches;
+    const mobileQuery =
+      typeof window !== 'undefined' ? window.matchMedia('(max-width: 600px)') : null;
+
+    // Mobile-only attenuation: wider spacing, smaller and quieter dots.
+    // Desktop parameters remain unchanged.
+    let effectiveSpacing = spacing;
+    let effectiveRadius = dotRadius;
+    let effectiveBaseAlpha = baseAlpha;
+    let effectiveActiveAlpha = activeAlpha;
 
     let width = 0;
     let height = 0;
@@ -49,15 +58,15 @@ export function DotMatrixHero({
     const draw = () => {
       ctx.clearRect(0, 0, width, height);
 
-      const cols = Math.ceil(width / spacing) + 1;
-      const rows = Math.ceil(height / spacing) + 1;
-      const offsetX = (width - (cols - 1) * spacing) / 2;
-      const offsetY = (height - (rows - 1) * spacing) / 2;
+      const cols = Math.ceil(width / effectiveSpacing) + 1;
+      const rows = Math.ceil(height / effectiveSpacing) + 1;
+      const offsetX = (width - (cols - 1) * effectiveSpacing) / 2;
+      const offsetY = (height - (rows - 1) * effectiveSpacing) / 2;
 
       for (let r = 0; r < rows; r++) {
-        const y = offsetY + r * spacing;
+        const y = offsetY + r * effectiveSpacing;
         for (let c = 0; c < cols; c++) {
-          const x = offsetX + c * spacing;
+          const x = offsetX + c * effectiveSpacing;
           let boost = 0;
 
           if (current.active > 0.005) {
@@ -68,8 +77,8 @@ export function DotMatrixHero({
             }
           }
 
-          const alpha = baseAlpha + (activeAlpha - baseAlpha) * boost;
-          const radius = dotRadius + boost * 0.9;
+          const alpha = effectiveBaseAlpha + (effectiveActiveAlpha - effectiveBaseAlpha) * boost;
+          const radius = effectiveRadius + boost * 0.9;
 
           ctx.fillStyle = `rgba(255, 255, 255, ${alpha.toFixed(3)})`;
           ctx.beginPath();
@@ -113,7 +122,16 @@ export function DotMatrixHero({
       }
     };
 
+    const applyDensity = () => {
+      const isMobile = mobileQuery?.matches ?? false;
+      effectiveSpacing = isMobile ? 42 : spacing;
+      effectiveRadius = isMobile ? 0.85 : dotRadius;
+      effectiveBaseAlpha = isMobile ? 0.065 : baseAlpha;
+      effectiveActiveAlpha = isMobile ? 0.065 : activeAlpha;
+    };
+
     const resize = () => {
+      applyDensity();
       const rect = container.getBoundingClientRect();
       dpr = Math.min(window.devicePixelRatio || 1, 2);
       width = Math.max(1, Math.floor(rect.width));
@@ -151,6 +169,7 @@ export function DotMatrixHero({
     };
 
     resize();
+    mobileQuery?.addEventListener('change', resize);
 
     const ro = new ResizeObserver(resize);
     ro.observe(container);
@@ -172,6 +191,7 @@ export function DotMatrixHero({
       cancelAnimationFrame(rafId);
       ro.disconnect();
       io.disconnect();
+      mobileQuery?.removeEventListener('change', resize);
       window.removeEventListener('pointermove', onPointerMove);
     };
   }, [spacing, dotRadius, spotlightRadius, baseAlpha, activeAlpha]);

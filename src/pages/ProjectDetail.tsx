@@ -1,8 +1,11 @@
 import { Link, useParams } from 'react-router-dom';
 import { ArrowLeft, ArrowUpRight } from '../components/Icons';
+import { JsonLd } from '../components/JsonLd';
 import { PageBanner } from '../components/PageBanner';
+import { canonicalUrl, site } from '../config/site';
 import { resolveProjectSlugByToken, routes } from '../config/routes';
 import { getProjectBySlug, projects } from '../data/projects';
+import { getProjectSeo } from '../data/seo';
 import { usePageMeta } from '../hooks/usePageMeta';
 import { useReveal } from '../hooks/useReveal';
 
@@ -17,16 +20,28 @@ export function ProjectDetail() {
   const index = project ? projects.findIndex((p) => p.slug === project.slug) : 0;
   const next = projects[(index + 1) % projects.length];
 
-  usePageMeta({
-    title: project
-      ? `${project.name} — Selected Work | NEk LABS`
-      : 'Selected Work — NEk LABS',
-    description: project
-      ? `${project.name}: ${project.category}. ${project.status}. Selected work from NEk LABS.`
-      : 'Selected work from NEk LABS.',
-    path: `/work/${slug ?? ''}`,
-  });
+  const seo = project
+    ? getProjectSeo(project)
+    : {
+        title: 'Selected Work — NEk LABS',
+        description: 'Selected work from NEk LABS.',
+        path: routes.work(''),
+      };
+  usePageMeta({ ...seo, index: Boolean(project) });
   useReveal([slug]);
+
+  const projectSchema = project
+    ? {
+        '@context': 'https://schema.org',
+        '@type': 'CreativeWork',
+        name: project.name,
+        description: project.summary,
+        genre: project.category,
+        dateCreated: project.year,
+        url: canonicalUrl(routes.work(project.slug)),
+        creator: { '@type': 'Organization', name: site.brand, url: canonicalUrl(routes.home) },
+      }
+    : null;
 
   if (!project) {
     return (
@@ -48,6 +63,7 @@ export function ProjectDetail() {
 
   return (
     <div className="case-page">
+      {projectSchema && <JsonLd data={projectSchema} />}
       <PageBanner
         index={`03 / ${project.index}`}
         label="Selected Work"
@@ -82,8 +98,13 @@ export function ProjectDetail() {
           <figure className="case-cover reveal">
             <img
               src={project.image}
+              srcSet={`${project.image.replace(/w=\d+/, 'w=600')} 600w, ${project.image.replace(/w=\d+/, 'w=900')} 900w, ${project.image} 1400w`}
+              sizes="(max-width: 600px) 92vw, (max-width: 1080px) 90vw, 1200px"
               alt={`${project.name} — ${project.category}`}
               loading="eager"
+              decoding="async"
+              width={1400}
+              height={788}
             />
           </figure>
 

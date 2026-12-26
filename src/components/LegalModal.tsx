@@ -1,8 +1,12 @@
 import { useEffect, useRef } from 'react';
+import { Link } from 'react-router-dom';
+import { routes } from '../config/routes';
 import { site } from '../config/site';
 import { CloseIcon } from './Icons';
+import { LegalContent } from './LegalContent';
+import type { LegalDoc } from './LegalContent';
 
-export type LegalDoc = 'privacy' | 'terms';
+export type { LegalDoc };
 
 interface LegalModalProps {
   doc: LegalDoc | null;
@@ -65,49 +69,17 @@ export function LegalModal({ doc, onClose }: LegalModalProps) {
         </div>
 
         <div className="modal__body">
-          {doc === 'privacy' ? (
-            <>
-              <h3>Information you choose to share</h3>
-              <p>
-                This website does not collect or store personal information on its
-                own servers. When you complete the project enquiry form, the brief
-                is composed in your browser and handed off to WhatsApp or your
-                email client for you to send. Once sent, your message is handled by
-                that messaging or email provider and by {site.brand} directly.
-              </p>
-              <h3>Contact</h3>
-              <p>
-                For any question about an enquiry or about how your information is
-                handled, write to{' '}
-                <a href={`mailto:${site.email}`}>{site.email}</a>.
-              </p>
-              <h3>Cookies &amp; analytics</h3>
-              <p>
-                This website does not set advertising cookies or use third-party
-                analytics tracking.
-              </p>
-            </>
-          ) : (
-            <>
-              <h3>Use of this website</h3>
-              <p>
-                The content on this website is provided for general information
-                about {site.brand} and its capabilities. Project availability,
-                scope and terms of engagement are discussed and agreed separately.
-              </p>
-              <h3>Intellectual property</h3>
-              <p>
-                The NEk LABS name, monogram, written content and site design belong
-                to {site.brand}. Project names shown under Selected Work are used
-                to identify studio initiatives and client work.
-              </p>
-              <h3>Contact</h3>
-              <p>
-                Questions regarding these terms can be directed to{' '}
-                <a href={`mailto:${site.email}`}>{site.email}</a>.
-              </p>
-            </>
-          )}
+          <LegalContent doc={doc} />
+          <p>
+            <Link
+              to={doc === 'privacy' ? routes.privacy : routes.terms}
+              onClick={onClose}
+              className="text-link"
+              style={{ marginTop: 14 }}
+            >
+              View full {doc === 'privacy' ? 'Privacy Policy' : 'Terms & Conditions'}
+            </Link>
+          </p>
         </div>
       </div>
     </div>

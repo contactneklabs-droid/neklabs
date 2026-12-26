@@ -1,6 +1,21 @@
 /**
- * Deterministic cryptographic route tokens for internal pages and case studies.
- * Keeps public URLs non-enumerable while remaining stable across builds.
+ * Canonical public routes. All internal links, canonical tags and sitemap
+ * entries use these stable, human-readable paths.
+ */
+export const routes = {
+  home: '/',
+  about: '/about',
+  services: '/services',
+  standard: '/standard',
+  contact: '/contact',
+  privacy: '/privacy',
+  terms: '/terms',
+  work: (slug: string) => `/work/${slug}`,
+} as const;
+
+/**
+ * Legacy hashed route tokens (kept only to redirect previously shared URLs
+ * to their canonical equivalents without duplicate content).
  */
 function toCryptoToken(input: string): string {
   let h1 = 0x811c9dc5;
@@ -13,16 +28,31 @@ function toCryptoToken(input: string): string {
   return `${h1.toString(16).padStart(8, '0')}${h2.toString(16).padStart(8, '0')}`;
 }
 
-export const routes = {
-  home: '/',
-  about: `/p/${toCryptoToken('nek:route:about')}`,
-  services: `/p/${toCryptoToken('nek:route:services')}`,
-  standard: `/p/${toCryptoToken('nek:route:standard')}`,
-  contact: `/p/${toCryptoToken('nek:route:contact')}`,
-  work: (slug: string) => `/w/${toCryptoToken(`nek:work:${slug}`)}`,
-} as const;
+const legacyPageTokens: Record<string, string> = {
+  [toCryptoToken('nek:route:about')]: routes.about,
+  [toCryptoToken('nek:route:services')]: routes.services,
+  [toCryptoToken('nek:route:standard')]: routes.standard,
+  [toCryptoToken('nek:route:contact')]: routes.contact,
+};
 
-export function resolveProjectSlugByToken(token: string | undefined, slugs: string[]): string | undefined {
+export function getLegacyPageDestination(token: string | undefined): string | null {
+  return token ? (legacyPageTokens[token] ?? null) : null;
+}
+
+export function resolveProjectSlugByToken(
+  token: string | undefined,
+  slugs: string[]
+): string | undefined {
   if (!token) return undefined;
   return slugs.find((slug) => toCryptoToken(`nek:work:${slug}`) === token);
 }
+
+export const canonicalPaths = [
+  routes.home,
+  routes.about,
+  routes.services,
+  routes.standard,
+  routes.contact,
+  routes.privacy,
+  routes.terms,
+] as const;

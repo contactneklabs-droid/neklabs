@@ -5,6 +5,8 @@
   "type": "module",
   "scripts": {
     "dev": "vite --host",
+    "seo:generate": "node scripts/seo-generate.mjs",
+    "prebuild": "node scripts/seo-generate.mjs",
     "build": "tsc -b && vite build",
     "preview": "vite preview --host",
     "typecheck": "tsc -b --noEmit"

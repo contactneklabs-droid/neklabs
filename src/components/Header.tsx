@@ -1,10 +1,12 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
-import { navigation, site } from '../config/site';
+import { getWhatsAppUrl, navigation, site } from '../config/site';
+import { ScrollProgress } from './ScrollProgress';
 
 export function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const toggleRef = useRef<HTMLButtonElement>(null);
   const location = useLocation();
 
   useEffect(() => {
@@ -21,12 +23,17 @@ export function Header() {
   useEffect(() => {
     if (!menuOpen) return;
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') setMenuOpen(false);
+      if (event.key === 'Escape') {
+        setMenuOpen(false);
+        toggleRef.current?.focus();
+      }
     };
     document.body.style.overflow = 'hidden';
+    document.body.classList.add('mobile-nav-open');
     window.addEventListener('keydown', onKeyDown);
     return () => {
       document.body.style.overflow = '';
+      document.body.classList.remove('mobile-nav-open');
       window.removeEventListener('keydown', onKeyDown);
     };
   }, [menuOpen]);
@@ -62,7 +69,10 @@ export function Header() {
             ))}
           </nav>
 
+          <ScrollProgress />
+
           <button
+            ref={toggleRef}
             type="button"
             className="nav-toggle"
             aria-label={menuOpen ? 'Close menu' : 'Open menu'}
@@ -81,6 +91,12 @@ export function Header() {
         className="mobile-nav"
         data-open={menuOpen}
         aria-hidden={!menuOpen}
+        onClick={(event) => {
+          if (event.target === event.currentTarget) {
+            setMenuOpen(false);
+            toggleRef.current?.focus();
+          }
+        }}
       >
         <nav aria-label="Mobile navigation">
           <ul className="mobile-nav__list">
@@ -104,6 +120,24 @@ export function Header() {
         </nav>
         <div className="mobile-nav__foot">
           <span className="mono">Direct inquiry</span>
+          <div className="mobile-nav__actions">
+            <a
+              className="btn btn--ghost"
+              href={getWhatsAppUrl() ?? '/contact'}
+              target={getWhatsAppUrl() ? '_blank' : undefined}
+              rel={getWhatsAppUrl() ? 'noopener noreferrer' : undefined}
+              tabIndex={menuOpen ? 0 : -1}
+            >
+              WhatsApp
+            </a>
+            <a
+              className="btn btn--ghost"
+              href={`mailto:${site.email}`}
+              tabIndex={menuOpen ? 0 : -1}
+            >
+              Email
+            </a>
+          </div>
           <a
             href={`mailto:${site.email}`}
             className="text-link"

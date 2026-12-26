@@ -147,6 +147,24 @@
   }
 }
 
+@media (max-width: 600px) {
+  .accordion-gallery {
+    --ag-gap: 8px;
+    --ag-radius: 10px;
+    --ag-media-size: clamp(190px, 52vw, 240px);
+  }
+  .ag-panel {
+    min-height: 68px;
+    box-shadow: none;
+  }
+  .ag-panel__label {
+    padding: 10px 14px;
+  }
+  .ag-panel__text {
+    font-size: 0.88rem;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .ag-panel,
   .ag-panel__media {

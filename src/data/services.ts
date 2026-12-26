@@ -3,107 +3,129 @@ export interface Service {
   slug: string;
   title: string;
   summary: string;
-  value: string;
-  useCases: string[];
+  deliverables: string[];
 }
 
 export const services: Service[] = [
   {
     index: '01',
-    slug: 'website-development',
-    title: 'Website Development',
+    slug: 'digital-presence',
+    title: 'DIGITAL PRESENCE',
     summary:
-      'Distinctive digital presences built with clarity, structure and intent — designed to represent a brand with precision.',
-    value:
-      'A considered, dependable point of presence that communicates credibility and makes every interaction feel deliberate.',
-    useCases: [
-      'Independent studio and brand websites',
-      'Portfolio and editorial platforms',
-      'Business and organisational presence',
+      'Websites and digital identities shaped with precision, clarity and a distinct point of view.',
+    deliverables: [
+      'Business websites',
+      'Professional portfolios',
+      'Brand-focused digital experiences',
+      'Landing pages',
+      'Responsive website experiences',
     ],
   },
   {
     index: '02',
-    slug: 'custom-web-applications',
-    title: 'Custom Web Applications',
+    slug: 'custom-systems',
+    title: 'CUSTOM SYSTEMS',
     summary:
-      'Purpose-built browser-based tools shaped around the way a team or organisation actually works.',
-    value:
-      'Focused functionality without unnecessary complexity — turning everyday workflows into a coherent digital environment.',
-    useCases: [
-      'Internal dashboards and operating tools',
-      'Client and member portals',
-      'Interactive product interfaces',
+      'Purpose-built applications and software designed around the way people actually work.',
+    deliverables: [
+      'Custom business applications',
+      'Management systems',
+      'Internal operational platforms',
+      'Data-driven applications',
+      'Custom digital workflows',
     ],
   },
   {
     index: '03',
-    slug: 'software-engineering',
-    title: 'Software Engineering',
+    slug: 'intelligent-automation',
+    title: 'INTELLIGENT AUTOMATION',
     summary:
-      'Disciplined engineering for digital products that need to be reliable, maintainable and ready to grow.',
-    value:
-      'Software that holds up beyond launch, with structure and clarity built into its foundations.',
-    useCases: [
-      'New digital products and platforms',
-      'Extension of existing systems',
-      'Refinement of complex functionality',
+      'Smarter workflows that remove repetition and turn daily friction into possibility.',
+    deliverables: [
+      'Business process automation',
+      'Workflow optimisation',
+      'Data processing automation',
+      'Automated reporting',
+      'Connected digital workflows',
     ],
   },
   {
     index: '04',
-    slug: 'business-process-automation',
-    title: 'Business Process Automation',
+    slug: 'creative-technology',
+    title: 'CREATIVE TECHNOLOGY',
     summary:
-      'Replacing repetitive manual steps with calmer, more consistent digital flows.',
-    value:
-      'Less friction, fewer hand-offs and more room to focus on work that requires human judgement.',
-    useCases: [
-      'Repetitive administrative workflows',
-      'Coordination between disconnected tools',
-      'Structured routing and follow-up processes',
+      'Expressive digital experiences where engineering discipline meets considered craft.',
+    deliverables: [
+      'Interactive digital experiences',
+      'Creative web experiences',
+      'Digital interfaces',
+      'Multimedia-oriented solutions',
+      'Experimental digital concepts',
     ],
   },
   {
     index: '05',
-    slug: 'intelligent-digital-solutions',
-    title: 'Intelligent Digital Solutions',
+    slug: 'software-engineering',
+    title: 'SOFTWARE ENGINEERING',
     summary:
-      'Thoughtful application of intelligent capabilities where they genuinely improve an experience or decision.',
-    value:
-      'Practical intelligence applied to a real need — never technology added for its own sake.',
-    useCases: [
-      'Smarter information discovery',
-      'Assisted content and knowledge workflows',
-      'Adaptive digital experiences',
+      'Purposeful software solutions developed around specific requirements and practical challenges.',
+    deliverables: [
+      'Custom software development',
+      'Application engineering',
+      'System functionality',
+      'Integration solutions',
+      'Technical improvements',
     ],
   },
   {
     index: '06',
-    slug: 'digital-experiences-creative-technology',
-    title: 'Digital Experiences & Creative Technology',
+    slug: 'digital-product-development',
+    title: 'DIGITAL PRODUCT DEVELOPMENT',
     summary:
-      'Expressive, memorable interactions that balance craft, performance and purpose.',
-    value:
-      'A distinctive feel that sets a digital presence apart while remaining fast, usable and accessible.',
-    useCases: [
-      'Interactive brand experiences',
-      'Experimental interfaces and prototypes',
-      'Motion and visual systems for the web',
+      'From early concepts to functional digital products, we explore, develop and evolve ideas into usable solutions.',
+    deliverables: [
+      'Product concept development',
+      'Digital product engineering',
+      'MVP development',
+      'Product functionality',
+      'Iterative improvements',
     ],
   },
   {
     index: '07',
-    slug: 'website-maintenance-support',
-    title: 'Website Maintenance & Support',
+    slug: 'maintenance-support',
+    title: 'MAINTENANCE & SUPPORT',
     summary:
-      'Ongoing care that keeps a digital presence current, dependable and secure.',
-    value:
-      'Continuity and peace of mind, with a direct line for updates, improvements and practical support.',
-    useCases: [
-      'Routine updates and content changes',
-      'Performance and reliability checks',
-      'Post-launch improvements and support',
+      'Reliable ongoing support to keep digital solutions functional, secure and evolving.',
+    deliverables: [
+      'Website maintenance',
+      'Technical support',
+      'Performance improvements',
+      'Issue resolution',
+      'Ongoing enhancements',
     ],
+  },
+];
+
+export const approachStages = [
+  {
+    index: '01',
+    title: 'UNDERSTAND',
+    description: 'Understand the objective, problem and requirements.',
+  },
+  {
+    index: '02',
+    title: 'DEFINE',
+    description: 'Establish the direction and identify the right solution.',
+  },
+  {
+    index: '03',
+    title: 'ENGINEER',
+    description: 'Develop the solution with purpose and attention to detail.',
+  },
+  {
+    index: '04',
+    title: 'EVOLVE',
+    description: 'Improve, maintain and adapt as requirements change.',
   },
 ];

@@ -1,3 +1,4 @@
+import { pageSeo } from '../data/seo';
 import { usePageMeta } from '../hooks/usePageMeta';
 import { useReveal } from '../hooks/useReveal';
 
@@ -57,12 +58,7 @@ const blocks = [
 ];
 
 export function About() {
-  usePageMeta({
-    title: 'About — NEk LABS',
-    description:
-      'Beyond the ordinary. NEk LABS is an independent digital technology studio driven by curiosity, engineering and the pursuit of meaningful innovation.',
-    path: '/about',
-  });
+  usePageMeta(pageSeo['/about']);
   useReveal();
 
   return (
@@ -97,15 +93,22 @@ export function About() {
 
             <figure className="about-hero__figure reveal">
               <div className="about-hero__image-wrap">
-                <img
-                  className="about-hero__image"
-                  src="/about-studio.jpg"
-                  alt="Portrait in the NEk LABS studio, with NEk LABS signage in the background"
-                  width={900}
-                  height={1600}
-                  decoding="async"
-                  fetchPriority="high"
-                />
+                <picture>
+                  <source
+                    type="image/webp"
+                    srcSet="/about-studio-640.webp 640w, /about-studio.webp 900w"
+                    sizes="(max-width: 820px) 92vw, (max-width: 1440px) 45vw, 620px"
+                  />
+                  <img
+                    className="about-hero__image"
+                    src="/about-studio.jpg"
+                    alt="Portrait in the NEk LABS studio, with NEk LABS signage in the background"
+                    width={900}
+                    height={1600}
+                    decoding="async"
+                    fetchPriority="high"
+                  />
+                </picture>
               </div>
               <figcaption className="about-hero__caption">
                 <span className="mono">Fig. 01 / NEk LABS Studio</span>
